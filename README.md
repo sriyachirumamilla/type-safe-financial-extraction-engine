@@ -1,135 +1,116 @@
-# AI Financial Data Extractor
+﻿# Type-Safe Financial Extraction Engine
 
-## Project info
+> **Production-grade unstructured-to-structured AI pipeline built with Python, pydantic-ai, and Pydantic v2.**
 
-- **ID:** type-safe-financial-extraction-engine
-- **Title:** Type-Safe Financial Extraction Engine
-- **Playground:** Python
-- **Playground link:** [https://kodekloud.com/playgrounds/playground-python](https://kodekloud.com/playgrounds/playground-python)
-- **Difficulty:** advanced
-- **Estimated minutes:** 45
-- **Tags:**
-  - python
-  - ai
-  - llm
-  - pydantic
-  - data-engineering
-- **Skills:**
-  - schema validation
-  - data extraction
-  - pydantic-ai
-  - api integration
-- **Prerequisites:**
-  - Basic Python knowledge
-  - Understanding of LLMs and API keys
+Financial workflows rely on messy, unstructured documents—OCR scans, raw email receipts, and inconsistent invoice text—to drive downstream credit and accounting systems. Standard Large Language Model (LLM) integrations often fail in production because raw model outputs hallucinate arithmetic, drop required fields, or break JSON schemas.
 
-## Scenario
-A fintech platform processes thousands of unstructured bank statements and invoice receipts to determine real-time credit metrics. However, raw conversational LLMs frequently produce unstable, fluctuating JSON structures or drop critical fields entirely, throwing application runtime exceptions and breaking database schemas. To eliminate this runtime instability, the Tech Lead has mandated a shift toward type-safe agent development. As the engineer assigned to this initiative, you must provision your own testing environment - including establishing a sample unstructured document (`invoice_raw.txt`) and securing access keys to a compatible LLM provider - to build and validate the new architecture.
-
-## What you'll build
-You will construct a highly structured data extraction agent utilizing the `pydantic-ai` framework. You will define a strict schema using a Pydantic BaseModel containing mandatory type annotations (such as currency values, timestamps, and string rules). The agent will route data through an LLM API, guaranteeing that the response perfectly conforms to your schema rules at runtime, effectively blocking any malformed formats from escaping into your database.
-
-## Learning objectives
-By the end you will be able to:
-- Initialize and configure an LLM extraction agent using the `pydantic-ai` framework.
-- Explicitly declare targeted dataset structures using type-safe Pydantic BaseModel layouts.
-- Handle and validate complex data types and strict mathematical rules directly within the data extraction pipeline.
-- Securely execute extraction scripts that reject corrupted or mismatched data properties at runtime.
-
-## Prerequisites
-- Playground: **Python** (open it before starting)
-- Basic Python execution and environment variable management
-
-## Steps
-
-### Task 1 - Create Dependencies & Setup Environment
-
-1. Create a file named `requirements.txt` and add the following:
-```bash
-pydantic-ai
-pydantic
-```
-
-2. Create a virtual environment, activate it, and install the dependencies:
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-> **Why:** The `pydantic-ai` framework bridges the gap between unstructured LLM outputs and strict, validated Python objects, ensuring application stability.
-
-### Task 2 - Create the Source File
-
-Create a file named `invoice_raw.txt` and add the following:
-```bash
-ACME INVOICE CORP
---- RECEIPT OF TRANSACTION ---
-Invoice ID: INV-2026-89421
-Date Issued: June 24, 2026, 14:32:00 UTC
-Vendor: Delta Global Logistics Ltd.
-Billed To: Fintech Credit Metrics Platform
-
-We have processed your logistics routing dispatch. Please see the breakdown of fees below:
-- LINE ITEM 1: Heavy cargo container handling fees. Qty: 3 units. Unit Price: $450.00. Totaling $1350.00.
-- LINE ITEM 2: Cross-dock facility customs processing clearance surcharge. Qty: 1 unit. Unit Price: $125.50. Totaling $125.50.
-
-Summary Figures:
-Subtotal: USD 1475.50
-Tax Allocation (10% standard rate): USD 147.55
-Grand Total Due Upon Receipt: USD 1623.05
-
-Payment Currency: USD
-Please remit all wire transfers within 30 calendar days to avoid automated penalty assessment.
-```
-> **Why:** This simulates the messy, unstructured textual data (like PDFs or OCR text) that financial systems must ingest and map into rigid database schemas.
-
-### Task 3 - Create the Main Script
-
-Create a file named `type_safe_extractor.py` and add the python script that defines the strict schema and executes the extraction agent:
-> 📄 **[`type_safe_extractor.py`](./type_safe_extractor.py)**
-> **Why:** This script builds the Pydantic BaseModels (complete with logic validators) and configures the AI agent. The validators guarantee that no mismatched math or corrupted data structures pass through the pipeline.
-
-### Task 4 - Retrieve Credentials & Execute Script
-
-1. **Obtain your credentials:** Go to https://kodekloud.com/ai-playgrounds/kodekey and click **Launch now** > **Start Playground**. Copy the Base URL and API Key.
-2. Set the environment variables in your terminal (replace `"your-copied-api-key-here"` and `"your-copied-base-url-here"` with your actual key and url):
-```bash
-export KODEKLOUD_API_KEY="your-copied-api-key-here"
-export KODEKLOUD_BASE_URL="your-copied-base-url-here"
-export KODEKLOUD_MODEL_NAME="claude-haiku-4-5"
-```
-
-3. Execute the type-safe extraction pipeline:
-```bash
-python type_safe_extractor.py
-```
-> **Why:** The script needs authorized access to an LLM provider to process the raw invoice text. Upon execution, the LLM parses the data and forces it into your strictly defined JSON schema object.
-
-## Validation
-
-Run the following command to review the extracted JSON output and confirm your pipeline successfully maintained structural integrity.
-
-```bash
-cat output.json
-```
-
-Expected result:
-- [ ] The command successfully outputs a final payload object matching the original document metrics.
-- [ ] Inspecting the JSON output confirms that all data types match the targeted `ValidatedInvoiceOutput` schema (e.g., `"currency": "USD"`, and the float math aligns perfectly).
-
-## References & further learning
-- Pydantic AI Documentation: https://ai.pydantic.dev/
-- Pydantic Models & Field Validation: https://docs.pydantic.dev/latest/concepts/models/
-- KodeKloud course: Python Basics: https://kodekloud.com/courses/python-basics/
-- KodeKloud course: AI Agents Fundamentals: https://kodekloud.com/courses/ai-agents-fundamentals
-```
-
-```
+I built this **Type-Safe Financial Extraction Engine** to solve that exact reliability gap: pairing the natural-language understanding of an LLM with deterministic Python schema enforcement and an automated self-correction loop.
 
 ---
 
-## Files in this folder
+## Core Engineering Highlights
 
-The steps above reference these ready-to-use files (copy them onto the playground):
+- **Deterministic Guardrails Over Raw LLM Outputs:** Designed strict Pydantic v2 BaseModel contracts that intercept malformed types, currency symbols, and unformatted dates before any data touches storage.
+- **Automated Arithmetic & Business-Rule Validation:** Implemented custom field and model validators that verify line-item math (quantity * unit_price == total_price) and document-level totals (subtotal + tax == total_amount_due) at runtime.
+- **Self-Correcting AI Agent (pydantic-ai):** Configured a type-bound extraction agent that automatically feeds validation errors back to the LLM for retry if a schema or math check fails—eliminating silent data corruption.
+- **Resilient Data Normalization:** Cleans real-world OCR anomalies (such as erratic whitespace in " 50.00" or natural-language timestamps) into standardized floats, 3-letter ISO currency codes (USD), and ISO-8601 timestamps.
+- **Clean Cloud API Integration:** Built modular, environment-driven integration with OpenAI-compatible LLM endpoints, keeping credentials isolated from source control.
 
-- [`type_safe_extractor.py`](./type_safe_extractor.py)
+---
+
+## Tech Stack & Demonstrated Skills
+
+| Domain | Technologies & Concepts |
+| :--- | :--- |
+| **Languages & Core** | Python 3.10+, Type Annotations, Environment & Dependency Management |
+| **AI & Agent Frameworks** | pydantic-ai, Large Language Models (LLMs), Structured Outputs, Retry Loops |
+| **Data Engineering & Validation** | Pydantic v2 (BaseModel, custom validators), Schema Validation, ETL Data Extraction |
+| **API & Backend Integration** | REST / OpenAI-Compatible API Integration, JSON Serialization, Error Handling |
+
+---
+
+## How the Pipeline Works
+
+~~~text
+invoice_raw.txt (Unstructured)
+       │
+       ▼
+pydantic-ai Agent (LLM Extraction) ◀──┐
+       │                              │ Auto-Retry on Error
+       ▼                              │
+Pydantic BaseModel (Type & Math Guardrail)
+       │
+       ▼
+output.json (Verified & DB-Ready)
+~~~
+
+1. **Ingest:** Reads raw, unstructured invoice text from invoice_raw.txt.
+2. **Extract:** Routes the text to a hosted LLM via an authenticated API gateway using pydantic-ai.
+3. **Validate & Self-Heal:** Validates extracted fields against ValidatedInvoiceOutput. If the LLM miscalculates tax or outputs a bad format, pydantic-ai rejects the payload and prompts the model to fix the exact discrepancy.
+4. **Persist:** Serializes the verified, type-safe object into output.json.
+
+---
+
+## Repository Structure
+
+~~~text
+type-safe-financial-extraction-engine/
+├── type_safe_extractor.py   # Pydantic schemas, arithmetic validators, and pydantic-ai agent
+├── invoice_raw.txt          # Sample unstructured invoice input with real-world formatting noise
+├── output.json              # Verified, schema-compliant JSON output produced by the pipeline
+├── requirements.txt         # Project dependencies (pydantic, pydantic-ai)
+└── README.md                # Architecture and setup documentation
+~~~
+
+---
+
+## Running Locally (Windows PowerShell)
+
+~~~powershell
+# 1. Clone the repository
+git clone [https://github.com/sriyachirumamilla/type-safe-financial-extraction-engine.git](https://github.com/sriyachirumamilla/type-safe-financial-extraction-engine.git)
+cd type-safe-financial-extraction-engine
+
+# 2. Set up a virtual environment and install dependencies
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# 3. Configure your LLM API credentials
+$env:KODEKLOUD_API_KEY="your-api-key"
+$env:KODEKLOUD_BASE_URL="[https://api.ai.kodekloud.com/v1](https://api.ai.kodekloud.com/v1)"
+$env:KODEKLOUD_MODEL_NAME="amazon/ergo-1.0"
+
+# 4. Run the extraction engine
+python type_safe_extractor.py
+~~~
+
+---
+
+## Verified Output (output.json)
+
+~~~json
+{
+  "invoice_id": "INV-2026-89421",
+  "timestamp": "2026-06-24T14:32:00Z",
+  "vendor_name": "Delta Global Logistics Ltd.",
+  "currency": "USD",
+  "items": [
+    {
+      "description": "Heavy cargo container handling fees",
+      "quantity": 3,
+      "unit_price": 450.0,
+      "total_price": 1350.0
+    },
+    {
+      "description": "Cross-dock facility customs processing clearance surcharge",
+      "quantity": 1,
+      "unit_price": 125.5,
+      "total_price": 125.5
+    }
+  ],
+  "subtotal": 1475.5,
+  "tax_amount": 147.55,
+  "total_amount_due": 1623.05
+}
+~~~
