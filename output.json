@@ -1,0 +1,23 @@
+{
+  "invoice_id": "INV-2026-89421",
+  "timestamp": "2026-06-24T14:32:00Z",
+  "vendor_name": "Delta Global Logistics Ltd.",
+  "currency": "USD",
+  "items": [
+    {
+      "description": "Heavy cargo container handling fees",
+      "quantity": 3,
+      "unit_price": 450.0,
+      "total_price": 1350.0
+    },
+    {
+      "description": "Cross-dock facility customs processing clearance surcharge",
+      "quantity": 1,
+      "unit_price": 125.5,
+      "total_price": 125.5
+    }
+  ],
+  "subtotal": 1475.5,
+  "tax_amount": 147.55,
+  "total_amount_due": 1623.05
+}
