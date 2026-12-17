@@ -79,7 +79,7 @@ pip install -r requirements.txt
 # 3. Configure your LLM API credentials
 $env:KODEKLOUD_API_KEY="your-api-key"
 $env:KODEKLOUD_BASE_URL="[https://api.ai.kodekloud.com/v1](https://api.ai.kodekloud.com/v1)"
-$env:KODEKLOUD_MODEL_NAME="amazon/ergo-1.0"
+$env:KODEKLOUD_MODEL_NAME="claude-haiku-4-5"
 
 # 4. Run the extraction engine
 python type_safe_extractor.py
