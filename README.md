@@ -1,6 +1,6 @@
 ﻿# Type-Safe Financial Extraction Engine
 
-> **Production-grade unstructured-to-structured AI pipeline built with Python, pydantic-ai, and Pydantic v2.**
+> **Prototype unstructured-to-structured AI pipeline built with Python, pydantic-ai, and Pydantic v2.**
 
 Financial workflows rely on messy, unstructured documents—OCR scans, raw email receipts, and inconsistent invoice text—to drive downstream credit and accounting systems. Standard Large Language Model (LLM) integrations often fail in production because raw model outputs hallucinate arithmetic, drop required fields, or break JSON schemas.
 
@@ -12,7 +12,7 @@ I built this **Type-Safe Financial Extraction Engine** to solve that exact relia
 
 - **Deterministic Guardrails Over Raw LLM Outputs:** Designed strict Pydantic v2 BaseModel contracts that intercept malformed types, currency symbols, and unformatted dates before any data touches storage.
 - **Automated Arithmetic & Business-Rule Validation:** Implemented custom field and model validators that verify line-item math (quantity * unit_price == total_price) and document-level totals (subtotal + tax == total_amount_due) at runtime.
-- **Self-Correcting AI Agent (pydantic-ai):** Configured a type-bound extraction agent that automatically feeds validation errors back to the LLM for retry if a schema or math check fails—eliminating silent data corruption.
+- **Self-Correcting AI Agent (pydantic-ai):** Configured a type-bound extraction agent that automatically feeds validation errors back to the LLM for retry if a schema or math check fails—rejects outputs that fail schema or arithmetic checks.
 - **Resilient Data Normalization:** Cleans real-world OCR anomalies (such as erratic whitespace in " 50.00" or natural-language timestamps) into standardized floats, 3-letter ISO currency codes (USD), and ISO-8601 timestamps.
 - **Clean Cloud API Integration:** Built modular, environment-driven integration with OpenAI-compatible LLM endpoints, keeping credentials isolated from source control.
 
@@ -41,7 +41,7 @@ pydantic-ai Agent (LLM Extraction) ◀──┐
 Pydantic BaseModel (Type & Math Guardrail)
        │
        ▼
-output.json (Verified & DB-Ready)
+output.json (Schema- and arithmetic-validated)
 ~~~
 
 1. **Ingest:** Reads raw, unstructured invoice text from invoice_raw.txt.
